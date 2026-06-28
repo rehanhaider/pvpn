@@ -24,6 +24,7 @@ fi
 CLIENT_PRIV=$(cat "$CLIENT_KEY")
 : "${WG_PORT:=51820}"
 : "${CLIENT_DNS:=1.1.1.1}"
+: "${CLIENT_MTU:=}"
 
 case "$NAME" in
   laptop) CLIENT_IP="${CLIENT_IP:-10.8.0.2}" ;;
@@ -42,6 +43,7 @@ cat > "$OUTPUT" <<EOF
 PrivateKey = ${CLIENT_PRIV}
 Address = ${CLIENT_IP}/32
 DNS = ${CLIENT_DNS}
+${CLIENT_MTU:+MTU = ${CLIENT_MTU}}
 
 [Peer]
 PublicKey = ${SERVER_PUB}

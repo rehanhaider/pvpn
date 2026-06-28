@@ -138,6 +138,7 @@ resource "oci_core_instance" "vpn" {
         - qrencode
         - iptables
         - systemd-resolved
+        - docker.io
       write_files:
         - path: /etc/sysctl.d/99-wireguard.conf
           content: |
@@ -151,23 +152,8 @@ resource "oci_core_instance" "vpn" {
 }
 
 # ── Object Storage (state backend) ──────────────────────────────────
-
-data "oci_objectstorage_namespace" "ns" {
-  compartment_id = local.compartment_id
-}
-
-resource "oci_objectstorage_bucket" "tfstate" {
-  compartment_id = local.compartment_id
-  namespace      = data.oci_objectstorage_namespace.ns.namespace
-  name           = "pvpn-tfstate"
-  access_type    = "NoPublicAccess"
-  versioning     = "Enabled"
-
-  freeform_tags = {
-    "project" = "pvpn"
-    "purpose" = "terraform-state"
-  }
-}
+# Bucket already exists, managed outside terraform to avoid
+# destroy issues with versioned objects.
 
 # ── Reserved public IP ──────────────────────────────────────────────
 
