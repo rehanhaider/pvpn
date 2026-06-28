@@ -1,0 +1,10 @@
+oci_user_ocid     = "ocid1.user.oc1..<your_user_ocid>"
+oci_tenancy_ocid  = "ocid1.tenancy.oc1..<your_tenancy_ocid>"
+oci_region        = "us-ashburn-1"
+oci_fingerprint   = "<fingerprint_from_uploaded_api_key>"
+
+# Uncomment for ARM (VM.Standard.A1.Flex, 2 OCPU + 12 GB Always Free) instead of AMD micro.
+# NB: A1.Flex is often capacity-constrained in Ashburn.
+# instance_shape         = "VM.Standard.A1.Flex"
+# instance_ocpus         = 2
+# instance_memory_in_gbs = 12

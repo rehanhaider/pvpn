@@ -1,0 +1,16 @@
+# Local keys, credentials, and generated VPN client material must stay out of git.
+*.pem
+*.key
+*.conf
+*.qr.png
+.env
+*.env
+clients/
+secrets/
+aws-credentials*
+.terraform/
+terraform.tfstate
+terraform.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
